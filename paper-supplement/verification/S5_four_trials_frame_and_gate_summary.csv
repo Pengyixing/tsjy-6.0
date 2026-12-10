@@ -1,0 +1,13 @@
+record_group,item_id,profile_or_env,n_samples,longest_continuous_seg_s,first_disp_median_ms,first_disp_p95_ms,peak_aoi_median_ms,peak_aoi_p95_ms,clock_bound_p95_ms,cmd_req_total,cmd_admit,cmd_reject,cmd_rtt_n,cmd_rtt_median_ms,cmd_rtt_p95_ms,notes
+S5_S6_trial,trial-001,1920x960 LAN (~30fps 10Mb/s),2422,202.674,298.83,533.00,366.92,706.18,15.04,23,22,1,23,103.0,281.0,1 pre-pump cylinder enable (40014) rejected with ERR_PERM_FALSE (reg_written=0)
+S5_S6_trial,trial-002,1920x960 LAN (~30fps 10Mb/s),2196,191.209,309.23,534.13,386.34,693.35,13.71,22,22,0,22,112.5,174.0,Headset local lock & unlock exercised; 22 requests admitted without field re-grant
+S5_S6_trial,trial-003,1280x640 Relay (~20fps 1.5Mb/s),0,,uncomputable,uncomputable,uncomputable,uncomputable,unsynced,14,14,0,13,237.0,1491.0,370/370 video batches unsynced and suppressed per I2; small RTT sample n=13 (P95 equals max)
+S5_S6_trial,trial-004,2880x1440 LAN (~30fps 16Mb/s),1140,58.751,447.53,1386.09,560.57,1470.66,147.76,24,24,0,23,322.0,867.0,132.044s total span with 18.384s sync gap; longest gap-free segment 58.751s; 8.4s reconnect hold awaiting field re-grant
+S5_S6_total,trials-001..004,Combined 4 manual runs (continuous grant),5758,,,,,,,83,82,1,81,157.0,616.0,56 of 82 admitted commands >30s post-grant (up to 189.6765s); 28 ordinary axis stops; 4020 polls 120=0 121=0
+S5_pretest,trial-ACDD1602,Same-Mac visionOS Simulator pre-test,1677,73.547,3140.33,5382.55,,,,,,,,,,"2098 synced records (1677 displayed + 421 throttle-skipped); longest 73.547s (758 frames) median 2293.34ms P95 5293.94ms"
+gate_bench,prod_formal_10k,arm64 macOS 27.0.1 FieldLeaseAuthority.decide,10000,,0.001960,0.005000,,,,,,,,,,"Unit converted: median 1.960 us, P95 5.000 us, max 531.040 us"
+gate_bench,prod_repeat_10k,arm64 macOS 27.0.1 independent CSV repeat,10000,,0.001959,0.004625,,,,,,,,,,"Unit converted: median 1.959 us, P95 4.625 us, max 399.292 us"
+gate_bench,live_s6_83,4 manual runs S6 live gate decision,83,,0.008710,0.014290,,,,,,,,,,"Unit converted: median 8.710 us, P95 14.290 us, max 27.040 us"
+sw_contract,interop_pipe_tcp,Three-end production source interop,81,,,,,,,,,,,,,"Pipe 39/39 passed; TCP 127.0.0.1 42/42 passed (overlapping scenarios, not summed as independent takeovers)"
+sw_contract,macos_swift_suites,Edge gateway native Swift Testing suites,101,,,,,,,,,,,,,"Control/safety/relay 23/23 passed; remaining 75/78 passed + 3 recording failed (no Metal/IOSurface -6662); no-listener Modbus 14/14 passed"
+sw_contract,vision_ported_suites,Headset ported Swift Testing on macOS,47,,,,,,,,,,,,,"45/47 passed (including C3 12/12), 2 GPU texture tests skipped on headless runner, 0 failed"
