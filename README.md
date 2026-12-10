@@ -28,7 +28,7 @@ https://github.com/user-attachments/assets/6dde7ab8-ef6a-4a67-8119-a53b1e35f1e1
 
 ## System architecture
 
-<img src="https://github.com/user-attachments/assets/ccb8d313-71c7-4428-8164-27132227fb7c" alt="Architecture diagram of the macOS gateway, Vision Pro client, and field PLC" width="920" />
+<img src="docs/images/dual-digital-shadow-architecture.png" alt="Paper Figure 1 showing the verification and field platforms, dual digital shadows at the edge gateway, and the Apple Vision Pro terminal" width="920" />
 
 - **macOS edge gateway.** Captures camera frames, streams H.264 video over WebSocket, advertises services through Bonjour, and hosts the Modbus TCP server polled by the PLC. The gateway records command events and PLC status and exports trial telemetry as CSV.
 - **Apple Vision Pro client.** Connects to the gateway through discovery or a manually entered address, displays panoramic and standard media, sends operation requests, and reports video reception, decoding, and display timing.
